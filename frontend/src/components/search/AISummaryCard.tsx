@@ -11,6 +11,8 @@ interface AISummaryCardProps {
   answer: string;
   isStreaming?: boolean;
   model?: ModelOption;
+  activeProvider?: string;
+  activeModel?: string;
   query: string;
 }
 
@@ -18,9 +20,14 @@ export const AISummaryCard: React.FC<AISummaryCardProps> = ({
   answer,
   isStreaming,
   model,
+  activeProvider,
+  activeModel,
   query,
 }) => {
   if (!answer && !isStreaming) return null;
+
+  const displayLabel = activeModel || model?.label;
+  const displayProvider = activeProvider || model?.provider;
 
   return (
     <div className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm transition-all">
@@ -34,9 +41,10 @@ export const AISummaryCard: React.FC<AISummaryCardProps> = ({
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               AI Synthesized Answer
             </h2>
-            {model && (
+            {displayLabel && (
               <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                Generated using {model.label} ({model.provider})
+                Generated using {displayLabel}
+                {displayProvider ? ` (${displayProvider})` : ''}
               </span>
             )}
           </div>

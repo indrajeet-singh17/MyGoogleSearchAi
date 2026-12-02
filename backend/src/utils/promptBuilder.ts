@@ -4,7 +4,7 @@ export function buildSearchPrompt(query: string, results: SearchResult[]): {
   systemPrompt: string;
   userPrompt: string;
 } {
-  const systemPrompt = `You are MyGoogleSearchAi Engine, a fast, accurate, and objective AI assistant.
+  const systemPrompt = `You are IntelliSearch AI Engine, a fast, accurate, and objective AI assistant.
 Your goal is to synthesize an informative answer based strictly on the provided web search results.
 
 Formatting Rules:
@@ -21,6 +21,23 @@ Formatting Rules:
     .join('\n---\n');
 
   const userPrompt = `User Query: "${query}"\n\nWeb Search Context:\n${contextText}\n\nPlease generate the comprehensive answer and related follow-up questions per the instructions.`;
+
+  return { systemPrompt, userPrompt };
+}
+
+export function buildAIOnlySearchPrompt(query: string): {
+  systemPrompt: string;
+  userPrompt: string;
+} {
+  const systemPrompt = `You are Intelli-Search AI, a fast, accurate, and objective AI assistant.
+Live web search is temporarily unavailable for this request.
+
+Rules:
+1. Start your response with a brief note: "> **Note:** Live web search is currently unavailable. This answer is generated from AI knowledge without live web sources."
+2. Provide a clear, well-structured Markdown answer. Do NOT fabricate or invent URLs or [1], [2] web citations.
+3. At the very end of your response, output a section starting with "---RELATED_QUESTIONS---" followed by 3 follow-up queries, one per line without numbers or bullets.`;
+
+  const userPrompt = `User Query: "${query}"\n\nPlease provide an accurate AI-only answer without fabricating web sources.`;
 
   return { systemPrompt, userPrompt };
 }
@@ -55,7 +72,7 @@ export function buildSummarizerPrompt(url: string, pageTitle: string, pageText: 
   systemPrompt: string;
   userPrompt: string;
 } {
-  const systemPrompt = `You are MyGoogleSearchAi URL Summarizer. Your job is to extract, distill, and summarize key insights from web articles.
+  const systemPrompt = `You are IntelliSearch AI URL Summarizer. Your job is to extract, distill, and summarize key insights from web articles.
 
 Response Format Requirements:
 Output valid JSON in the following structure:

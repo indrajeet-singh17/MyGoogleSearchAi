@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white shadow-sm">
               <Sparkles className="w-4 h-4" />
             </div>
-            <span>MyGoogle<span className="text-brand-600 font-normal">SearchAi</span></span>
+            <span>Intelli<span className="text-brand-600 font-normal">Search AI</span></span>
           </button>
 
           {/* Mode Switcher Tabs */}

@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
           </span>
         </div>
         <p className="text-center sm:text-right">
-          Powered by Tavily Search & OpenRouter Multi-Model Gateway
+          IntelliSearch AI · Powered by Tavily Search &amp; Multi-Provider AI (Groq, Gemini, OpenRouter)
         </p>
       </div>
     </footer>

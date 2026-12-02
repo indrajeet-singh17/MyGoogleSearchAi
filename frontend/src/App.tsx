@@ -38,6 +38,9 @@ export function App() {
               isLoading={searchState.isLoading}
               isStreaming={searchState.isStreaming}
               error={searchState.error}
+              warning={searchState.warning}
+              activeProvider={searchState.activeProvider}
+              activeModel={searchState.activeModel}
               answer={searchState.answer}
               sources={searchState.sources}
               relatedQuestions={searchState.relatedQuestions}

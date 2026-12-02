@@ -14,7 +14,7 @@ export async function exportToPDF(title: string, content: string): Promise<void>
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(16);
   doc.setTextColor(37, 99, 235); // Brand blue
-  doc.text('MyGoogleSearchAi Report', margin, 20);
+  doc.text('IntelliSearch AI Report', margin, 20);
 
   doc.setFontSize(12);
   doc.setTextColor(51, 65, 85);
@@ -48,5 +48,5 @@ export async function exportToPDF(title: string, content: string): Promise<void>
   }
 
   const safeFilename = title.toLowerCase().replace(/[^a-z0-9]/g, '_').substring(0, 30);
-  doc.save(`${safeFilename || 'mygooglesearchai'}_answer.pdf`);
+  doc.save(`${safeFilename || 'intellisearch_ai'}_answer.pdf`);
 }

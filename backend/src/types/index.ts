@@ -1,3 +1,5 @@
+export type AIProviderId = 'auto' | 'groq' | 'gemini' | 'openrouter';
+
 export interface SearchResult {
   title: string;
   url: string;
@@ -11,12 +13,18 @@ export interface SearchResponse {
   sources: SearchResult[];
   relatedQuestions: string[];
   searchResults: SearchResult[];
+  provider?: string;
+  model?: string;
+  aiOnly?: boolean;
+  cached?: boolean;
+  warning?: string;
 }
 
 export interface ModelOption {
   id: string;
   label: string;
   provider: string;
+  aiProvider: AIProviderId;
   streaming: boolean;
   description?: string;
 }
@@ -32,6 +40,8 @@ export interface SummarizeResponse {
   importantPoints: string[];
   sourceUrl: string;
   sourceTitle: string;
+  provider?: string;
+  model?: string;
 }
 
 export interface ApiError {

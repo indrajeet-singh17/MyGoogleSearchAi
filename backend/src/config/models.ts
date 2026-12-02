@@ -2,50 +2,70 @@ import { ModelOption } from '../types';
 
 export const CURATED_MODELS: ModelOption[] = [
   {
-    id: 'openai/gpt-4o-mini',
-    label: 'GPT-4o mini',
-    provider: 'OpenAI',
+    id: 'auto',
+    label: 'Auto (Smart Fallback)',
+    provider: 'Groq → Gemini → OpenRouter',
+    aiProvider: 'auto',
     streaming: true,
-    description: 'Fast, highly accurate general reasoning and code synthesis',
+    description: 'Automatically uses Groq primary, Gemini secondary, and OpenRouter backup',
   },
   {
-    id: 'anthropic/claude-3-haiku',
-    label: 'Claude 3 Haiku',
-    provider: 'Anthropic',
+    id: 'openai/gpt-oss-120b',
+    label: 'GPT-OSS 120B',
+    provider: 'Groq',
+    aiProvider: 'groq',
     streaming: true,
-    description: 'Ultra-fast concise response model from Anthropic',
+    description: 'High-accuracy 120B reasoning and synthesis on Groq',
   },
   {
-    id: 'google/gemini-flash-1.5',
-    label: 'Gemini 1.5 Flash',
-    provider: 'Google',
+    id: 'qwen/qwen3.8-27b',
+    label: 'Qwen 3.8 27B',
+    provider: 'Groq',
+    aiProvider: 'groq',
     streaming: true,
-    description: 'High speed, multimodal-trained model with strong summarization',
+    description: 'Ultra-fast general and coding model on Groq',
   },
   {
-    id: 'deepseek/deepseek-chat',
-    label: 'DeepSeek Chat',
-    provider: 'DeepSeek',
+    id: 'gemini-3.5-flash-lite',
+    label: 'Gemini 3.5 Flash-Lite',
+    provider: 'Google Gemini',
+    aiProvider: 'gemini',
     streaming: true,
-    description: 'Outstanding technical, math, and code generation performance',
+    description: 'Fast, reliable Google Gemini free-tier model for synthesis',
   },
   {
-    id: 'qwen/qwen-2.5-72b-instruct',
-    label: 'Qwen 2.5 72B',
-    provider: 'Qwen',
+    id: 'gemini-flash-lite-latest',
+    label: 'Gemini Flash-Lite Latest',
+    provider: 'Google Gemini',
+    aiProvider: 'gemini',
     streaming: true,
-    description: 'State-of-the-art open-weights model for reasoning & instruction following',
+    description: 'Latest Google Gemini Flash-Lite free-tier alias',
   },
   {
-    id: 'meta-llama/llama-3.1-70b-instruct',
-    label: 'Llama 3.1 70B',
-    provider: 'Meta',
+    id: 'nvidia/nemotron-3.5-lightning:free',
+    label: 'Nemotron 3.5 Lightning (Free)',
+    provider: 'OpenRouter',
+    aiProvider: 'openrouter',
     streaming: true,
-    description: 'Meta flagship open model with broad knowledge',
+    description: 'Fast NVIDIA Nemotron free model via OpenRouter',
+  },
+  {
+    id: 'openrouter/free',
+    label: 'OpenRouter Free Router',
+    provider: 'OpenRouter',
+    aiProvider: 'openrouter',
+    streaming: true,
+    description: 'Automatically routes to available free models on OpenRouter',
   },
 ];
 
-export const DEFAULT_MODEL_ID = 'openai/gpt-4o-mini';
+export const DEFAULT_MODEL_ID = 'auto';
+
+export const PROVIDER_DEFAULT_MODELS: Record<'groq' | 'gemini' | 'openrouter', string[]> = {
+  groq: ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'],
+  gemini: ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest'],
+  openrouter: ['nvidia/nemotron-3.5-lightning:free', 'openrouter/free', 'google/gemma-4-31b-it:free'],
+};
 
 export function getModelById(modelId?: string): ModelOption {
   if (!modelId) {

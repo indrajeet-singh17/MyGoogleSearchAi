@@ -7,6 +7,10 @@ import modelsRoutes from './routes/models.routes';
 
 const app = express();
 
+// Trust the first reverse proxy (Render / Vercel / Nginx) so express-rate-limit
+// reads the real client IP from X-Forwarded-For without throwing ERR_ERL_UNEXPECTED_X_FORWARDED_FOR.
+app.set('trust proxy', 1);
+
 app.use(corsMiddleware);
 app.use(express.json());
 
@@ -15,7 +19,7 @@ app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
     timestamp: new Date().toISOString(),
-    service: 'MoogleSearchEngine Backend API',
+    service: 'IntelliSearch AI Backend API',
   });
 });
 

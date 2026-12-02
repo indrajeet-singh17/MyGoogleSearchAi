@@ -1,13 +1,18 @@
 import cors from 'cors';
 import { env } from '../config/env';
 
+const allowedOrigins = env.ALLOWED_ORIGIN.split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 export const corsMiddleware = cors({
   origin: (origin, callback) => {
     if (!origin) return callback(null, true);
+    const normalizedOrigin = origin.replace(/\/+$/, '');
     if (
-      origin === env.ALLOWED_ORIGIN ||
-      origin.startsWith('http://localhost:') ||
-      origin.startsWith('http://127.0.0.1:')
+      allowedOrigins.includes(normalizedOrigin) ||
+      normalizedOrigin.startsWith('http://localhost:') ||
+      normalizedOrigin.startsWith('http://127.0.0.1:')
     ) {
       return callback(null, true);
     }

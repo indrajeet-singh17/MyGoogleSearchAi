@@ -24,7 +24,7 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({ title, content }) => {
 
   const handleExport = (type: 'md' | 'txt' | 'pdf') => {
     setIsOpen(false);
-    const safeTitle = title || 'moogle_search';
+    const safeTitle = title || 'intellisearch_ai';
     if (type === 'md') {
       downloadAsMarkdown(safeTitle, content);
     } else if (type === 'txt') {

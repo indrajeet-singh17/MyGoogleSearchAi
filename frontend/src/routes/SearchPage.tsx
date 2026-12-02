@@ -8,7 +8,7 @@ import { SearchResultsList } from '../components/search/SearchResultsList';
 import { SkeletonLoader } from '../components/shared/SkeletonLoader';
 import { ErrorState } from '../components/shared/ErrorState';
 import { ModelOption } from '../types';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, AlertTriangle } from 'lucide-react';
 
 interface SearchPageProps {
   query: string;
@@ -16,6 +16,9 @@ interface SearchPageProps {
   isLoading: boolean;
   isStreaming: boolean;
   error: string | null;
+  warning?: string;
+  activeProvider?: string;
+  activeModel?: string;
   answer: string;
   sources: any[];
   relatedQuestions: string[];
@@ -30,6 +33,9 @@ export const SearchPage: React.FC<SearchPageProps> = ({
   isLoading,
   isStreaming,
   error,
+  warning,
+  activeProvider,
+  activeModel,
   answer,
   sources,
   relatedQuestions,
@@ -80,6 +86,14 @@ export const SearchPage: React.FC<SearchPageProps> = ({
           {/* Error display */}
           {error && <ErrorState message={error} onRetry={() => onSearch(query)} />}
 
+          {/* Warning display (e.g. AI-only or search-only fallback) */}
+          {warning && !error && (
+            <div className="w-full p-3.5 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-200 text-xs flex items-center gap-2.5">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+              <span>{warning}</span>
+            </div>
+          )}
+
           {/* Skeleton Loader during initial pending state */}
           {isLoading && !answer && <SkeletonLoader />}
 
@@ -105,6 +119,8 @@ export const SearchPage: React.FC<SearchPageProps> = ({
                 answer={answer}
                 isStreaming={isStreaming}
                 model={selectedModel}
+                activeProvider={activeProvider}
+                activeModel={activeModel}
                 query={query}
               />
             </motion.div>

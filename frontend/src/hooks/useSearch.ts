@@ -7,19 +7,27 @@ import { ModelOption, SearchResponse } from '../types';
 export function useSearch() {
   const [query, setQuery] = useState<string>('');
   const [selectedModelId, setSelectedModelId] = useState<string>(() => {
-    return localStorage.getItem('moogle_selected_model') || 'openai/gpt-4o-mini';
+    return localStorage.getItem('moogle_selected_model') || 'auto';
   });
 
   const [nonStreamData, setNonStreamData] = useState<SearchResponse | null>(null);
   const [isNonStreamLoading, setIsNonStreamLoading] = useState<boolean>(false);
   const [nonStreamError, setNonStreamError] = useState<string | null>(null);
 
-  // Load model registry
   const { data: models = [], isLoading: isLoadingModels } = useQuery<ModelOption[]>({
     queryKey: ['models'],
     queryFn: fetchAvailableModels,
-    staleTime: 1000 * 60 * 60, // 1 hour
+    staleTime: 1000 * 60 * 60,
   });
+
+  // Migrate stale/retired model IDs (e.g. google/gemini-flash-1.5) saved in localStorage
+  useEffect(() => {
+    if (models.length > 0 && !models.some((m) => m.id === selectedModelId)) {
+      const fallbackId = models[0].id;
+      setSelectedModelId(fallbackId);
+      localStorage.setItem('moogle_selected_model', fallbackId);
+    }
+  }, [models, selectedModelId]);
 
   const selectedModel = models.find((m) => m.id === selectedModelId) || models[0];
 
@@ -29,6 +37,9 @@ export function useSearch() {
     sources: streamSources,
     relatedQuestions: streamRelatedQuestions,
     searchResults: streamSearchResults,
+    activeProvider: streamProvider,
+    activeModel: streamModel,
+    warning: streamWarning,
     error: streamError,
     startStreaming,
     resetStream,
@@ -44,7 +55,6 @@ export function useSearch() {
       if (!searchQuery.trim()) return;
       setQuery(searchQuery);
 
-      // Check if selected model supports streaming
       const modelInfo = models.find((m) => m.id === selectedModelId);
       const supportsStreaming = modelInfo ? modelInfo.streaming : true;
 
@@ -69,7 +79,6 @@ export function useSearch() {
     [models, selectedModelId, startStreaming, resetStream]
   );
 
-  // Consolidated results state
   const isLoading = isStreaming || isNonStreamLoading;
   const error = streamError || nonStreamError;
 
@@ -81,8 +90,11 @@ export function useSearch() {
       : nonStreamData?.relatedQuestions || [];
   const searchResults =
     streamSearchResults.length > 0 ? streamSearchResults : nonStreamData?.searchResults || [];
+  const activeProvider = streamProvider || nonStreamData?.provider;
+  const activeModel = streamModel || nonStreamData?.model;
+  const warning = streamWarning || nonStreamData?.warning;
 
-  const hasResult = !!query && (!!answer || sources.length > 0 || isLoading);
+  const hasResult = !!query && (!!answer || sources.length > 0 || isLoading || !!error || !!warning);
 
   const resetSearch = useCallback(() => {
     setQuery('');
@@ -104,6 +116,9 @@ export function useSearch() {
     isLoading,
     isStreaming,
     error,
+    warning,
+    activeProvider,
+    activeModel,
     answer,
     sources,
     relatedQuestions,
